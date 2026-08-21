@@ -50,13 +50,13 @@ Prime Agent combines a persistent Python control environment with durable harnes
 
 ## Getting Started
 
-Install the latest stable release on macOS or Linux:
+Install the latest stable release on macOS or Linux (or inside WSL / Git Bash):
 
 ```bash
 curl -fsSL https://app.primeintellect.ai/prime-agent/install.sh | sh
 ```
 
-The installer downloads a versioned release, verifies its SHA-256 checksum, installs the `prime-agent` command, and can prepare the IPython runtime used by the agent.
+The installer downloads a versioned release, verifies its SHA-256 checksum, installs the `prime-agent` command, and can prepare the IPython runtime used by the agent. Native Windows PowerShell is not a supported host for that script; see [Windows setup](packages/coding-agent/docs/windows.md).
 
 Start Prime Agent from the repository or directory you want it to work in:
 
@@ -95,6 +95,7 @@ Prime Agent is built for long-running work, especially for evaluations in resear
 ## Documentation
 
 - [Quickstart](packages/coding-agent/docs/quickstart.md) — install, authenticate, and run a first session
+- [Windows setup](packages/coding-agent/docs/windows.md) — Git Bash, WSL, and running from source on Windows
 - [Usage and CLI reference](packages/coding-agent/docs/usage.md) — commands, sessions, autonomous limits, and output modes
 - [Long-running and background agents](packages/coding-agent/docs/long-running-agents.md) — detach and reattach, goals, heartbeats, and schedules
 - [RLM programming model](packages/coding-agent/docs/rlm.md) — persistent IPython, subagents, skills, and the trust model
