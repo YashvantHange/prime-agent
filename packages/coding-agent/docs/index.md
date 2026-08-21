@@ -4,11 +4,13 @@ Prime Agent is an RLM-native coding and research harness built around a persiste
 
 ## Quick Start
 
-Install the latest stable release on Linux or macOS:
+Install the latest stable release on Linux or macOS (or inside WSL / Git Bash):
 
 ```bash
 curl -fsSL https://app.primeintellect.ai/prime-agent/install.sh | sh
 ```
+
+Native Windows first-run notes are in [Windows](windows.md).
 
 Then run it in a project directory:
 

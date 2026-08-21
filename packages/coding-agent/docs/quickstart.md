@@ -4,11 +4,13 @@ This page gets you from install to a useful first Prime Agent session.
 
 ## Install
 
-Install the latest stable release on Linux or macOS:
+Install the latest stable release on Linux or macOS (or inside WSL / Git Bash):
 
 ```bash
 curl -fsSL https://app.primeintellect.ai/prime-agent/install.sh | sh
 ```
+
+On native Windows, do not run that installer from PowerShell. See [Windows](windows.md).
 
 To try the latest beta built from `main`:
 
