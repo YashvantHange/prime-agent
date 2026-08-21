@@ -5,6 +5,8 @@ Add custom providers and models (Ollama, vLLM, LM Studio, proxies) via `~/.prime
 ## Table of Contents
 
 - [Minimal Example](#minimal-example)
+- [Selecting a custom model](#selecting-a-custom-model)
+- [Common setups](#common-setups)
 - [Full Example](#full-example)
 - [Supported APIs](#supported-apis)
 - [Provider Configuration](#provider-configuration)
@@ -61,6 +63,76 @@ You can set `compat` at the provider level to apply to all models, or at the mod
   }
 }
 ```
+
+## Selecting a custom model
+
+After the provider is in `models.json`:
+
+```bash
+prime-agent --model ollama/llama3.1:8b
+prime-agent --provider ollama --model llama3.1:8b
+```
+
+Inside a session, run `/model` and pick `provider/id`. If the custom provider defines `apiKey`, it also appears in `/login`.
+
+## Common setups
+
+If the server rejects `developer` role messages, set `compat.supportsDeveloperRole` to `false`. If it rejects `reasoning_effort`, set `compat.supportsReasoningEffort` to `false`.
+
+### Ollama
+
+```json
+{
+  "providers": {
+    "ollama": {
+      "baseUrl": "http://localhost:11434/v1",
+      "api": "openai-completions",
+      "apiKey": "ollama",
+      "compat": {
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": false
+      },
+      "models": [{ "id": "llama3.1:8b" }]
+    }
+  }
+}
+```
+
+### vLLM
+
+```json
+{
+  "providers": {
+    "vllm": {
+      "baseUrl": "http://localhost:8000/v1",
+      "api": "openai-completions",
+      "apiKey": "vllm",
+      "compat": {
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": false
+      },
+      "models": [{ "id": "your-served-model-id" }]
+    }
+  }
+}
+```
+
+### Generic OpenAI-compatible proxy
+
+```json
+{
+  "providers": {
+    "proxy": {
+      "baseUrl": "https://your-proxy.example/v1",
+      "api": "openai-completions",
+      "apiKey": "YOUR_KEY",
+      "models": [{ "id": "your-model-id" }]
+    }
+  }
+}
+```
+
+Point `baseUrl` at the OpenAI-compatible root (usually ending in `/v1`). Adjust `compat` if the proxy does not accept `developer` or `reasoning_effort`.
 
 ## Full Example
 
